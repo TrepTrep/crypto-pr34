@@ -1,0 +1,15 @@
+{
+  "utc": "2026-12-18T15:45:06.472271+00:00",
+  "python": "3.12.16",
+  "os": "Linux",
+  "machine": "x86_64",
+  "cryptography": "50.0.0",
+  "openssl": "OpenSSL 4.0.1 9 Jun 2026",
+  "clock": "perf_counter_ns",
+  "repeats": 9,
+  "keygen_repeats": 3,
+  "warmup": 1,
+  "observations": 657,
+  "groups": 75,
+  "scope": "memory only; containers include KDF, nonce and integrity"
+}

@@ -1,0 +1,27 @@
+{"operation": "sym.new", "algorithm": "AES", "bits": 256, "status": "ok", "ms": 197.344, "utc": "2026-12-18T15:57:53.279906+00:00"}
+{"operation": "sym.enc", "algorithm": "AES-GCM", "bits": 256, "bytes_in": 60, "status": "ok", "ms": 267.715, "crypto_ms": 0.112179, "utc": "2026-12-18T15:57:53.550909+00:00"}
+{"operation": "sym.enc", "algorithm": "AES-CBC+HMAC-SHA256", "bits": 256, "bytes_in": 60, "status": "ok", "ms": 166.052, "crypto_ms": 0.306233, "utc": "2026-12-18T15:57:53.724147+00:00"}
+{"operation": "sym.status", "algorithm": "AES", "bits": 256, "status": "ok", "ms": 94.835, "utc": "2026-12-18T15:57:53.820989+00:00"}
+{"operation": "sym.rotate", "algorithm": "AES", "bits": 256, "status": "ok", "ms": 176.273, "utc": "2026-12-18T15:57:54.000177+00:00"}
+{"operation": "sym.dec", "algorithm": "AES-GCM", "bits": 256, "bytes_in": 127, "status": "ok", "ms": 87.658, "crypto_ms": 0.056355, "utc": "2026-12-18T15:57:54.089953+00:00"}
+{"operation": "sym.dec", "algorithm": "AES-CBC+HMAC-SHA256", "bits": 256, "bytes_in": 151, "status": "ok", "ms": 86.999, "crypto_ms": 0.153341, "utc": "2026-12-18T15:57:54.179122+00:00"}
+{"operation": "rsa.gen", "algorithm": "RSA", "bits": 3072, "status": "ok", "ms": 386.36, "utc": "2026-12-18T15:57:54.567636+00:00"}
+{"operation": "rsa.gen", "algorithm": "RSA", "bits": 3072, "status": "ok", "ms": 487.458, "utc": "2026-12-18T15:57:55.057736+00:00"}
+{"operation": "rsa.export", "algorithm": "SPKI", "bits": 3072, "status": "ok", "ms": 226.37, "utc": "2026-12-18T15:57:55.286315+00:00"}
+{"operation": "rsa.export", "algorithm": "PKCS8-encrypted", "bits": 3072, "status": "ok", "ms": 229.723, "utc": "2026-12-18T15:57:55.519985+00:00"}
+{"operation": "rsa.export", "algorithm": "SPKI", "bits": 3072, "status": "ok", "ms": 235.121, "utc": "2026-12-18T15:57:55.757811+00:00"}
+{"operation": "rsa.enc", "algorithm": "RSA-OAEP-SHA256", "bits": 3072, "bytes_in": 60, "status": "ok", "ms": 0.707, "crypto_ms": 0.3714, "utc": "2026-12-18T15:57:55.761184+00:00"}
+{"operation": "rsa.dec", "algorithm": "RSA-OAEP-SHA256", "bits": 3072, "bytes_in": 384, "status": "ok", "ms": 252.066, "crypto_ms": 3.047069, "utc": "2026-12-18T15:57:56.016210+00:00"}
+{"operation": "hybrid.enc", "algorithm": "RSA-OAEP + AES-256-GCM", "bits": 3072, "bytes_in": 60, "status": "ok", "ms": 1.052, "crypto_ms": 0.738375, "utc": "2026-12-18T15:57:56.019743+00:00"}
+{"operation": "rsa.sign", "algorithm": "RSA-PSS-SHA256", "bits": 3072, "bytes_in": 479, "status": "ok", "ms": 223.059, "crypto_ms": 1.702119, "utc": "2026-12-18T15:57:56.244860+00:00"}
+{"operation": "rsa.verify", "algorithm": "RSA-PSS-SHA256", "bits": 3072, "bytes_in": 479, "status": "ok", "ms": 0.336, "crypto_ms": 0.10656, "utc": "2026-12-18T15:57:56.247427+00:00"}
+{"operation": "hybrid.dec", "algorithm": "RSA-OAEP + AES-256-GCM", "bits": 3072, "bytes_in": 479, "status": "ok", "ms": 217.241, "crypto_ms": 1.44431, "utc": "2026-12-18T15:57:56.467105+00:00"}
+{"operation": "sym.dec", "algorithm": "AES-GCM", "bits": 256, "bytes_in": 127, "status": "error", "ms": 100.954, "crypto_ms": 0.2582, "reason": "authentication_or_format", "utc": "2026-12-18T15:57:56.570592+00:00"}
+{"operation": "sym.dec", "algorithm": "AES-CBC+HMAC-SHA256", "bits": 256, "bytes_in": 151, "status": "error", "ms": 93.587, "crypto_ms": 0.076906, "reason": "authentication_or_format", "utc": "2026-12-18T15:57:56.666483+00:00"}
+{"operation": "hybrid.dec", "algorithm": "RSA-OAEP + AES-256-GCM", "bits": 3072, "bytes_in": 479, "status": "error", "ms": 225.749, "crypto_ms": 1.712766, "reason": "authentication_or_format", "utc": "2026-12-18T15:57:56.894579+00:00"}
+{"operation": "rsa.verify", "algorithm": "RSA-PSS-SHA256", "bits": 3072, "bytes_in": 479, "status": "error", "ms": 0.419, "crypto_ms": 0.17213, "reason": "authentication_or_format", "utc": "2026-12-18T15:57:56.897446+00:00"}
+{"operation": "rsa.dec", "algorithm": "RSA-OAEP-SHA256", "bits": 3072, "bytes_in": 384, "status": "error", "ms": 225.798, "crypto_ms": 1.538422, "reason": "authentication_or_format", "utc": "2026-12-18T15:57:57.125180+00:00"}
+{"operation": "sym.dec", "bytes_in": 127, "status": "error", "ms": 86.327, "reason": "authentication_or_format", "utc": "2026-12-18T15:57:57.214736+00:00"}
+{"operation": "rsa.enc", "bytes_in": 60, "status": "error", "ms": 0.259, "reason": "invalid_public_pem", "utc": "2026-12-18T15:57:57.217212+00:00"}
+{"operation": "sym.enc", "status": "error", "ms": 0.119, "reason": "missing_file_or_vault", "utc": "2026-12-18T15:57:57.222210+00:00"}
+{"operation": "sym.enc", "status": "error", "ms": 0.033, "reason": "output_exists", "utc": "2026-12-18T15:57:57.224267+00:00"}

@@ -1,0 +1,38 @@
+{
+  "file": "data/sample.txt",
+  "bytes": 18,
+  "sha256": "c89a7382b7f324864b5f722d4e103d5bf91bab3ecefde47860669f8ceed40de5",
+  "roundtrips": {
+    "gcm": {
+      "encrypted_bytes": 85,
+      "restored_bytes": 18,
+      "sha256": "c89a7382b7f324864b5f722d4e103d5bf91bab3ecefde47860669f8ceed40de5",
+      "equal": true
+    },
+    "cbc": {
+      "encrypted_bytes": 119,
+      "restored_bytes": 18,
+      "sha256": "c89a7382b7f324864b5f722d4e103d5bf91bab3ecefde47860669f8ceed40de5",
+      "equal": true,
+      "changed_mac_exit": 2
+    },
+    "rsa": {
+      "encrypted_bytes": 384,
+      "restored_bytes": 18,
+      "sha256": "c89a7382b7f324864b5f722d4e103d5bf91bab3ecefde47860669f8ceed40de5",
+      "equal": true
+    },
+    "hybrid": {
+      "encrypted_bytes": 437,
+      "restored_bytes": 18,
+      "sha256": "c89a7382b7f324864b5f722d4e103d5bf91bab3ecefde47860669f8ceed40de5",
+      "equal": true
+    }
+  },
+  "rsa_pss": {
+    "signature_bytes": 384,
+    "valid_exit": 0,
+    "changed_message_exit": 2
+  },
+  "log_entries": 17
+}

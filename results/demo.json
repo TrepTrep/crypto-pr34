@@ -1,0 +1,283 @@
+{
+  "identical_roundtrips": 4,
+  "events": [
+    {
+      "command": "sym new --bits 256",
+      "test_password": "normal",
+      "operation": "sym.new",
+      "status": "ok",
+      "algorithm": "AES",
+      "bits": 256,
+      "ms": 197.344
+    },
+    {
+      "command": "sym enc --mode gcm -i note.txt -o gcm.enc",
+      "test_password": "normal",
+      "operation": "sym.enc",
+      "status": "ok",
+      "bytes_in": 60,
+      "algorithm": "AES-GCM",
+      "bits": 256,
+      "crypto_ms": 0.112179,
+      "ms": 267.715
+    },
+    {
+      "command": "sym enc --mode cbc -i note.txt -o cbc.enc",
+      "test_password": "normal",
+      "operation": "sym.enc",
+      "status": "ok",
+      "bytes_in": 60,
+      "algorithm": "AES-CBC+HMAC-SHA256",
+      "bits": 256,
+      "crypto_ms": 0.306233,
+      "ms": 166.052
+    },
+    {
+      "command": "sym status",
+      "test_password": "normal",
+      "operation": "sym.status",
+      "status": "ok",
+      "algorithm": "AES",
+      "bits": 256,
+      "uses": 2,
+      "created": 1797609473,
+      "ms": 94.835
+    },
+    {
+      "command": "sym rotate --bits 256",
+      "test_password": "normal",
+      "operation": "sym.rotate",
+      "status": "ok",
+      "algorithm": "AES",
+      "bits": 256,
+      "ms": 176.273
+    },
+    {
+      "command": "sym dec -i gcm.enc -o gcm.txt",
+      "test_password": "normal",
+      "operation": "sym.dec",
+      "status": "ok",
+      "bytes_in": 127,
+      "algorithm": "AES-GCM",
+      "bits": 256,
+      "crypto_ms": 0.056355,
+      "ms": 87.658
+    },
+    {
+      "command": "sym dec -i cbc.enc -o cbc.txt",
+      "test_password": "normal",
+      "operation": "sym.dec",
+      "status": "ok",
+      "bytes_in": 151,
+      "algorithm": "AES-CBC+HMAC-SHA256",
+      "bits": 256,
+      "crypto_ms": 0.153341,
+      "ms": 86.999
+    },
+    {
+      "command": "rsa gen --bits 3072 --name receiver",
+      "test_password": "normal",
+      "operation": "rsa.gen",
+      "status": "ok",
+      "algorithm": "RSA",
+      "bits": 3072,
+      "ms": 386.36
+    },
+    {
+      "command": "rsa gen --bits 3072 --name author",
+      "test_password": "normal",
+      "operation": "rsa.gen",
+      "status": "ok",
+      "algorithm": "RSA",
+      "bits": 3072,
+      "ms": 487.458
+    },
+    {
+      "command": "rsa export --name receiver -o receiver.pem",
+      "test_password": "normal",
+      "operation": "rsa.export",
+      "status": "ok",
+      "bits": 3072,
+      "algorithm": "SPKI",
+      "ms": 226.37
+    },
+    {
+      "command": "rsa export --name receiver --kind private -o protected.pem",
+      "test_password": "normal",
+      "operation": "rsa.export",
+      "status": "ok",
+      "bits": 3072,
+      "algorithm": "PKCS8-encrypted",
+      "ms": 229.723
+    },
+    {
+      "command": "rsa export --name author -o author.pem",
+      "test_password": "normal",
+      "operation": "rsa.export",
+      "status": "ok",
+      "bits": 3072,
+      "algorithm": "SPKI",
+      "ms": 235.121
+    },
+    {
+      "command": "rsa enc --public receiver.pem -i note.txt -o rsa.enc",
+      "test_password": "normal",
+      "operation": "rsa.enc",
+      "status": "ok",
+      "bytes_in": 60,
+      "bits": 3072,
+      "algorithm": "RSA-OAEP-SHA256",
+      "crypto_ms": 0.3714,
+      "ms": 0.707
+    },
+    {
+      "command": "rsa dec --name receiver -i rsa.enc -o rsa.txt",
+      "test_password": "normal",
+      "operation": "rsa.dec",
+      "status": "ok",
+      "bytes_in": 384,
+      "bits": 3072,
+      "algorithm": "RSA-OAEP-SHA256",
+      "crypto_ms": 3.047069,
+      "ms": 252.066
+    },
+    {
+      "command": "hybrid enc --public receiver.pem -i note.txt -o hybrid.enc",
+      "test_password": "normal",
+      "operation": "hybrid.enc",
+      "status": "ok",
+      "bytes_in": 60,
+      "bits": 3072,
+      "algorithm": "RSA-OAEP + AES-256-GCM",
+      "crypto_ms": 0.738375,
+      "ms": 1.052
+    },
+    {
+      "command": "rsa sign --name author -i hybrid.enc -o note.sig",
+      "test_password": "normal",
+      "operation": "rsa.sign",
+      "status": "ok",
+      "bytes_in": 479,
+      "bits": 3072,
+      "algorithm": "RSA-PSS-SHA256",
+      "crypto_ms": 1.702119,
+      "ms": 223.059
+    },
+    {
+      "command": "rsa verify --public author.pem -i hybrid.enc --signature note.sig",
+      "test_password": "normal",
+      "operation": "rsa.verify",
+      "status": "ok",
+      "bytes_in": 479,
+      "bits": 3072,
+      "algorithm": "RSA-PSS-SHA256",
+      "crypto_ms": 0.10656,
+      "ms": 0.336
+    },
+    {
+      "command": "hybrid dec --name receiver -i hybrid.enc -o hybrid.txt",
+      "test_password": "normal",
+      "operation": "hybrid.dec",
+      "status": "ok",
+      "bytes_in": 479,
+      "bits": 3072,
+      "algorithm": "RSA-OAEP + AES-256-GCM",
+      "crypto_ms": 1.44431,
+      "ms": 217.241
+    },
+    {
+      "command": "sym dec -i changed.enc -o refused.txt",
+      "test_password": "normal",
+      "operation": "sym.dec",
+      "status": "error",
+      "bytes_in": 127,
+      "algorithm": "AES-GCM",
+      "bits": 256,
+      "crypto_ms": 0.2582,
+      "reason": "authentication_or_format",
+      "ms": 100.954
+    },
+    {
+      "command": "sym dec -i changed.enc -o refused.txt",
+      "test_password": "normal",
+      "operation": "sym.dec",
+      "status": "error",
+      "bytes_in": 151,
+      "algorithm": "AES-CBC+HMAC-SHA256",
+      "bits": 256,
+      "crypto_ms": 0.076906,
+      "reason": "authentication_or_format",
+      "ms": 93.587
+    },
+    {
+      "command": "hybrid dec --name receiver -i changed.enc -o refused.txt",
+      "test_password": "normal",
+      "operation": "hybrid.dec",
+      "status": "error",
+      "bytes_in": 479,
+      "bits": 3072,
+      "algorithm": "RSA-OAEP + AES-256-GCM",
+      "crypto_ms": 1.712766,
+      "reason": "authentication_or_format",
+      "ms": 225.749
+    },
+    {
+      "command": "rsa verify --public author.pem -i changed.enc --signature note.sig",
+      "test_password": "normal",
+      "operation": "rsa.verify",
+      "status": "error",
+      "bytes_in": 479,
+      "bits": 3072,
+      "algorithm": "RSA-PSS-SHA256",
+      "crypto_ms": 0.17213,
+      "reason": "authentication_or_format",
+      "ms": 0.419
+    },
+    {
+      "command": "rsa dec --name author -i rsa.enc -o refused.txt",
+      "test_password": "normal",
+      "operation": "rsa.dec",
+      "status": "error",
+      "bytes_in": 384,
+      "bits": 3072,
+      "algorithm": "RSA-OAEP-SHA256",
+      "crypto_ms": 1.538422,
+      "reason": "authentication_or_format",
+      "ms": 225.798
+    },
+    {
+      "command": "sym dec -i gcm.enc -o refused.txt",
+      "test_password": "wrong",
+      "operation": "sym.dec",
+      "status": "error",
+      "bytes_in": 127,
+      "reason": "authentication_or_format",
+      "ms": 86.327
+    },
+    {
+      "command": "rsa enc --public note.txt -i note.txt -o refused.txt",
+      "test_password": "normal",
+      "operation": "rsa.enc",
+      "status": "error",
+      "bytes_in": 60,
+      "reason": "invalid_public_pem",
+      "ms": 0.259
+    },
+    {
+      "command": "sym enc -i missing.txt -o refused.txt",
+      "test_password": "normal",
+      "operation": "sym.enc",
+      "status": "error",
+      "reason": "missing_file_or_vault",
+      "ms": 0.119
+    },
+    {
+      "command": "sym enc -i note.txt -o note.txt",
+      "test_password": "normal",
+      "operation": "sym.enc",
+      "status": "error",
+      "reason": "output_exists",
+      "ms": 0.033
+    }
+  ]
+}

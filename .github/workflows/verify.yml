@@ -1,0 +1,41 @@
+name: Crypto checks
+on: [push, pull_request, workflow_dispatch]
+permissions:
+  contents: read
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install -r requirements.txt
+      - name: Run cryptographic and CLI tests
+        run: |
+          mkdir -p ci-results
+          set -o pipefail
+          python -m unittest discover -s tests -v 2>&1 | tee ci-results/tests.txt
+      - name: Demonstrate round trips and rejected inputs
+        run: python demo.py > ci-results/demo.json
+      - name: Check supplied course sample
+        run: |
+          python sample_check.py > ci-results/sample.json
+          diff -u results/sample.json ci-results/sample.json
+      - name: Measure performance on this runner
+        run: python cli.py bench --dest ci-results/bench --repeats 9
+      - name: Validate both benchmark datasets
+        run: |
+          python validate.py results
+          python validate.py ci-results/bench
+      - name: Upload results only
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: crypto-results
+          path: ci-results/
+          retention-days: 30
+          if-no-files-found: error

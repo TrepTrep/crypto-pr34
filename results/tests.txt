@@ -1,0 +1,30 @@
+test_bad_pem_and_wrong_type (test_crypto.PublicKey.test_bad_pem_and_wrong_type) ... ok
+test_encrypted_pem_roundtrip (test_crypto.PublicKey.test_encrypted_pem_roundtrip) ... ok
+test_hybrid (test_crypto.PublicKey.test_hybrid) ... ok
+test_hybrid_rejects_changes (test_crypto.PublicKey.test_hybrid_rejects_changes) ... ok
+test_oaep_boundary (test_crypto.PublicKey.test_oaep_boundary) ... ok
+test_oaep_label_separation (test_crypto.PublicKey.test_oaep_label_separation) ... ok
+test_reject_small_key (test_crypto.PublicKey.test_reject_small_key) ... ok
+test_signature (test_crypto.PublicKey.test_signature) ... ok
+test_end_to_end_cli_and_log (test_crypto.Storage.test_end_to_end_cli_and_log) ... ok
+test_import_encrypted_key_into_new_vault (test_crypto.Storage.test_import_encrypted_key_into_new_vault) ... ok
+test_no_overwrite (test_crypto.Storage.test_no_overwrite) ... ok
+test_no_plain_keys_and_permissions (test_crypto.Storage.test_no_plain_keys_and_permissions) ... ok
+test_reject_invalid_key_length (test_crypto.Storage.test_reject_invalid_key_length) ... ok
+test_reject_plaintext_private_import (test_crypto.Storage.test_reject_plaintext_private_import) ... ok
+test_rollback_on_error (test_crypto.Storage.test_rollback_on_error) ... ok
+test_rotate_and_keep_decryption (test_crypto.Storage.test_rotate_and_keep_decryption) ... ok
+test_rotation_limits (test_crypto.Storage.test_rotation_limits) ... ok
+test_authenticate_metadata_and_body (test_crypto.Symmetric.test_authenticate_metadata_and_body) ... ok
+test_cbc_rejects_before_decrypt (test_crypto.Symmetric.test_cbc_rejects_before_decrypt) ... ok
+test_independent_keys (test_crypto.Symmetric.test_independent_keys) ... ok
+test_modes_and_boundaries (test_crypto.Symmetric.test_modes_and_boundaries) ... ok
+test_randomization (test_crypto.Symmetric.test_randomization) ... ok
+test_truncation (test_crypto.Symmetric.test_truncation) ... ok
+test_wrong_key (test_crypto.Symmetric.test_wrong_key) ... ok
+test_supplied_file (test_sample.CourseSample.test_supplied_file) ... ok
+
+----------------------------------------------------------------------
+Ran 25 tests in 8.640s
+
+OK
